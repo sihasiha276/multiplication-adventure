@@ -1028,6 +1028,7 @@
             gameUI: document.getElementById('gameUI'),
             questionArea: document.getElementById('questionArea'),
             keypad: document.getElementById('keypad'),
+            questionBox: document.querySelector('.question-box'),
             progressContainer: document.getElementById('progressContainer'),
             scoreDisplay: document.getElementById('scoreDisplay'),
             heartsDisplay: document.getElementById('heartsDisplay'),
@@ -1049,6 +1050,7 @@
             statTime: document.getElementById('statTime'),
             statHighScore: document.getElementById('statHighScore'),
             highScoreStat: document.getElementById('highScoreStat'),
+            timerValue: document.getElementById('timerValue'),
             pauseOverlay: document.getElementById('pauseOverlay')
         };
 
@@ -1172,7 +1174,8 @@
                     isPaused: false,
                     timeLeft: 30,
                     totalTime: 0,
-                    startTime: Date.now()
+                    startTime: Date.now(),
+                    highScore: gameState.highScore
                 };
 
                 startTimer();
@@ -1218,14 +1221,9 @@
         }
 
         function updateTimerDisplay() {
-            const timerEl = document.getElementById('timerValue');
-            if (timerEl) {
-                timerEl.textContent = gameState.timeLeft;
-                if (gameState.timeLeft <= 10) {
-                    timerEl.style.color = 'var(--error)';
-                } else {
-                    timerEl.style.color = '#333';
-                }
+            if (elements.timerValue) {
+                elements.timerValue.textContent = gameState.timeLeft;
+                elements.timerValue.style.color = gameState.timeLeft <= 10 ? 'var(--error)' : '#333';
             }
         }
 
@@ -1289,10 +1287,9 @@
             updateTimerDisplay();
 
             // Animate question
-            const questionBox = document.querySelector('.question-box');
-            questionBox.style.animation = 'none';
-            questionBox.offsetHeight;
-            questionBox.style.animation = 'correctPop 0.4s ease-out';
+            elements.questionBox.style.animation = 'none';
+            elements.questionBox.offsetHeight;
+            elements.questionBox.style.animation = 'correctPop 0.4s ease-out';
         }
 
         // Update UI
